@@ -89,4 +89,4 @@ I tested all of these using Postman.
 
 ## Author
 
-Abinaya Govindarajan : Java Full Stack developer | Biomedical Engineering graduate
+**Abinaya Govindarajan** : Java Full Stack developer | Biomedical Engineering graduate
