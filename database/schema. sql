@@ -1,0 +1,46 @@
+CREATE DATABASE IF NOT EXISTS bioasset;
+USE bioasset;
+
+CREATE TABLE IF NOT EXISTS hospital (
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name            VARCHAR(150) NOT NULL,
+    address         VARCHAR(255),
+    city            VARCHAR(80),
+    chief_bme_name  VARCHAR(100) NOT NULL,
+    handle          VARCHAR(30)  NOT NULL UNIQUE,
+    email           VARCHAR(120) NOT NULL UNIQUE,
+    password_hash   VARCHAR(255) NOT NULL,
+    created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS device (
+    id                    BIGINT AUTO_INCREMENT PRIMARY KEY,
+    hospital_id           BIGINT NOT NULL,
+    name                  VARCHAR(120) NOT NULL,
+    brand                 VARCHAR(100) NOT NULL,
+    model                 VARCHAR(100),
+    serial_no             VARCHAR(80) NOT NULL,
+    department            VARCHAR(80),
+    risk_level            ENUM('HIGH','MEDIUM','LOW') NOT NULL,
+    service_interval_days INT NOT NULL DEFAULT 180,
+    last_service_date     DATE,
+    next_due_date         DATE,
+    status                ENUM('ACTIVE','UNDER_SERVICE','RETIRED') DEFAULT 'ACTIVE',
+    created_at            TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_device_hospital FOREIGN KEY (hospital_id) REFERENCES hospital(id) ON DELETE CASCADE,
+    UNIQUE (hospital_id, serial_no)
+);
+
+CREATE TABLE IF NOT EXISTS service_record (
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    device_id       BIGINT NOT NULL,
+    service_date    DATE NOT NULL,
+    service_type    ENUM('CALIBRATION','PREVENTIVE','CORRECTIVE') NOT NULL,
+    technician      VARCHAR(100),
+    notes           TEXT,
+    next_due_date   DATE,
+    created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_service_device FOREIGN KEY (device_id) REFERENCES device(id) ON DELETE CASCADE
+);
+
+CREATE INDEX idx_device_due ON device(hospital_id, next_due_date);
