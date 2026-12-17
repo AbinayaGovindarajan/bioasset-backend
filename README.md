@@ -10,7 +10,7 @@ I am a Biomedical Engineering graduate, so I know how hard it is to maintain med
 
 With this app, a biomedical engineer can manage all the equipment in one place and service every device on time. When equipment is maintained properly, it is less likely to cause harm to patients, and it also lasts longer.
 
-I built it while learning Java full stack at FITA Academy.
+I built it during my Java full stack training at FITA Academy.
 
 ## What it does
 
